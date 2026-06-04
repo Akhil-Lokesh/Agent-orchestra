@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orchestra"
+version = "0.1.0"
+description = "A small multi-agent orchestrator with trace / log / budget / compose built in."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Sai Nikhil Juluri" }]
+keywords = ["agents", "orchestration", "llm", "anthropic", "asyncio"]
+dependencies = []
+
+[project.optional-dependencies]
+anthropic = ["anthropic>=0.40"]
+server = ["fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2"]
+dev = ["pytest>=8", "pytest-asyncio>=0.23", "mypy>=1.8", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/sainikhiljuluri/orchestra"
+Repository = "https://github.com/sainikhiljuluri/orchestra"
+
+[tool.setuptools]
+packages = ["orchestra"]
+
+[tool.setuptools.package-data]
+orchestra = ["py.typed"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+# E501 (line length) is intentionally relaxed: several narrative strings and
+# event payloads read better on one line than wrapped.
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = false
+# Pragmatic, not strict: green on the existing code from day one, tighten later.
+check_untyped_defs = true
